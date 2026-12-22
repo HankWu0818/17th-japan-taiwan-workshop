@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 17th Japan-Taiwan Joint Workshop for Young Scholars in Applied Mathematics</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Merriweather for clean academic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for subtle academic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a5f',
+                            900: '#132742',
+                            950: '#0b1829',
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            700: '#334155',
+                            800: '#1e293b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle mathematical grid pattern for the hero header */
+        .math-banner-bg {
+            background-color: #132742;
+            background-image: 
+                radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 15% 80%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        }
+        /* Smooth fade transition for tab switching */
+        .tab-content {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-navy-800 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar (Google Sites inspired) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Site Title / Logo -->
+                <button onclick="switchTab('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="w-9 h-9 rounded-lg bg-navy-900 text-white flex items-center justify-center font-serif font-bold text-sm shadow-sm group-hover:bg-navy-800 transition">
+                        17th
+                    </div>
+                    <div class="hidden sm:block">
+                        <span class="block text-sm font-semibold text-navy-900 leading-tight">Japan-Taiwan Joint Workshop</span>
+                        <span class="block text-xs text-slate-500">Applied Mathematics · NYCU 2027</span>
+                    </div>
+                    <div class="sm:hidden">
+                        <span class="block text-sm font-semibold text-navy-900">17th JP-TW Workshop</span>
+                    </div>
+                </button>
+
+                <!-- Navigation Tabs + Organizer Helper -->
+                <div class="flex items-center gap-1 sm:gap-2">
+                    <nav class="flex items-center space-x-1" aria-label="Main Navigation">
+                        <button id="nav-home" onclick="switchTab('home')" class="nav-btn px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-colors bg-navy-900 text-white">
+                            Home
+                        </button>
+                        <button id="nav-schedule" onclick="switchTab('schedule')" class="nav-btn px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:text-navy-900 hover:bg-slate-100">
+                            Schedule
+                        </button>
+                        <button id="nav-banquet" onclick="switchTab('banquet')" class="nav-btn px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:text-navy-900 hover:bg-slate-100">
+                            Banquet
+                        </button>
+                    </nav>
+
+                    <!-- Discreet Organizer Tools Dropdown -->
+                    <div class="relative ml-2 pl-2 border-l border-slate-200 no-print">
+                        <button onclick="toggleToolsMenu()" title="Organizer Tools" class="p-2 rounded-lg text-slate-500 hover:text-navy-900 hover:bg-slate-100 transition focus:outline-none">
+                            <i class="fa-solid fa-ellipsis-vertical text-sm"></i>
+                        </button>
+                        <div id="tools-menu" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 z-50">
+                            <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                                Organizer Export Tools
+                            </div>
+                            <button onclick="downloadStandaloneHTML()" class="w-full text-left px-3.5 py-2 text-xs sm:text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5">
+                                <i class="fa-solid fa-file-code text-navy-800 w-4"></i>
+                                <span>Download HTML File</span>
+                            </button>
+                            <button onclick="copyPageTextForGoogleSites()" class="w-full text-left px-3.5 py-2 text-xs sm:text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5">
+                                <i class="fa-regular fa-copy text-navy-800 w-4"></i>
+                                <span>Copy Text for Google Sites</span>
+                            </button>
+                            <button onclick="window.print()" class="w-full text-left px-3.5 py-2 text-xs sm:text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5">
+                                <i class="fa-solid fa-print text-navy-800 w-4"></i>
+                                <span>Print / Save as PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Academic Hero Banner -->
+    <section class="math-banner-bg text-white relative overflow-hidden border-b border-navy-800">
+        <!-- Decorative SVG Mathematical Curve -->
+        <svg class="absolute right-0 bottom-0 h-full w-auto opacity-10 pointer-events-none" viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-20 200 C 80 40, 180 220, 280 60 C 330 -20, 380 120, 440 40" stroke="white" stroke-width="2"/>
+            <path d="M-20 220 C 90 70, 190 240, 290 80 C 340 0, 390 140, 440 60" stroke="white" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="280" cy="60" r="4" fill="white"/>
+            <circle cx="135" cy="132" r="4" fill="white"/>
+        </svg>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-200 text-xs font-medium tracking-wide mb-5">
+                <span>International Academic Workshop</span>
+                <span>•</span>
+                <span>Hsinchu, Taiwan</span>
+            </div>
+            <h1 class="font-serif text-2xl sm:text-4xl lg:text-[2.5rem] font-bold tracking-tight leading-snug text-white mb-6">
+                The 17th Japan-Taiwan Joint Workshop for Young Scholars in Applied Mathematics
+            </h1>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8 text-sm sm:text-base text-slate-200">
+                <div class="flex items-center gap-2">
+                    <i class="fa-regular fa-calendar text-sky-300"></i>
+                    <span class="font-medium">2027/3/3 (Wed.) ~ 3/5 (Fri.)</span>
+                </div>
+                <div class="hidden sm:block text-slate-500">|</div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-sky-300"></i>
+                    <span>National Yang Ming Chiao Tung University (NYCU), Hsinchu, Taiwan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification Box (Replaces alert) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+        <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-lg border border-navy-800 flex items-center gap-3 text-sm">
+            <i class="fa-solid fa-circle-check text-sky-400"></i>
+            <span id="toast-message">Action completed.</span>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: HOME                                               -->
+        <!-- ========================================================= -->
+        <div id="tab-home" class="tab-content space-y-10">
+
+            <!-- Section 1: About the Workshop -->
+            <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <h2 class="text-xl sm:text-2xl font-serif font-bold text-navy-900 pb-3 mb-4 border-b border-slate-200 flex items-center gap-2.5">
+                    <span class="w-1.5 h-6 bg-navy-800 rounded-full inline-block"></span>
+                    About the Workshop
+                </h2>
+                <p class="text-slate-700 leading-relaxed text-base">
+                    The 17th Japan-Taiwan Joint Workshop for Young Scholars in Applied Mathematics will be held at National Yang Ming Chiao Tung University. Bringing together students from Japan and Taiwan to present their research in applied mathematics, this workshop aims to promote lively discussion and foster closer academic exchange.
+                </p>
+            </section>
+
+            <!-- Section 2: Schedule (Overview) -->
+            <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-5 border-b border-slate-200">
+                    <h2 class="text-xl sm:text-2xl font-serif font-bold text-navy-900 flex items-center gap-2.5">
+                        <span class="w-1.5 h-6 bg-navy-800 rounded-full inline-block"></span>
+                        Schedule (Overview)
+                    </h2>
+                    <button onclick="switchTab('schedule')" class="text-sm font-medium text-navy-800 hover:text-sky-700 inline-flex items-center gap-1.5 self-start sm:self-auto">
+                        <span>View Detailed Timetable</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Day 1 -->
+                    <div class="border-l-2 border-navy-800 pl-4 sm:pl-5">
+                        <h3 class="font-bold text-navy-900 text-base sm:text-lg mb-2">3/3 (Wed.)</h3>
+                        <ul class="space-y-1.5 text-sm sm:text-base text-slate-700">
+                            <li class="flex flex-col sm:flex-row sm:gap-4">
+                                <span class="font-mono text-xs sm:text-sm font-semibold text-navy-800 w-32 shrink-0">9:00 ~ 9:20</span>
+                                <span>Registration</span>
+                            </li>
+                            <li class="flex flex-col sm:flex-row sm:gap-4">
+                                <span class="font-mono text-xs sm:text-sm font-semibold text-navy-800 w-32 shrink-0">9:20 ~ 9:30</span>
+                                <span>Opening</span>
+                            </li>
+                            <li class="flex flex-col sm:flex-row sm:gap-4">
+                                <span class="font-mono text-xs sm:text-sm font-semibold text-navy-800 w-32 shrink-0">9:30 ~ 11:45</span>
+                                <span>Oral session (TBA)</span>
+                            </li>
+                            <li class="flex flex-col sm:flex-row sm:gap-4">
+                                <span class="font-mono text-xs sm:text-sm font-semibold text-navy-800 w-32 shrink-0">13:00 ~ 17:45</span>
+                                <span>Oral session (TBA)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="border-l-2 border-navy-800 pl-4 sm:pl-5">
+                        <h3 class="font-bold text-navy-900 text-base sm:text-lg mb-2">3/4 (Thu.)</h3>
+                        <ul class="space-y-1.5 text-sm sm:text-base text-slate-700">
+                            <li class="flex flex-col sm:flex-row sm:gap-4">
+                                <span class="font-mono text-xs sm:text-sm font-semibold text-navy-800 w-32 shrink-0">9:30 ~ 11:45</span>
+                                <span>Oral session (TBA)</span>
+                            </li>
+                            <li class="flex flex-col sm:flex-row sm:gap-4">
+                                <span class="font-mono text-xs sm:text-sm font-semibold text-navy-800 w-32 shrink-0">13:00 ~ 16:20</span>
+                                <span>Oral session (TBA)</span>
+                            </li>
+                            <li class="flex flex-col sm:flex-row sm:gap-4">
+                                <span class="font-mono text-xs sm:text-sm font-semibold text-navy-800 w-32 shrink-0">18:00 ~ 20:00</span>
+                                <span>
+                                    Award Ceremony and Banquet
+                                    <button onclick="switchTab('banquet')" class="ml-1.5 text-xs font-medium text-sky-700 underline hover:text-navy-900">(Details)</button>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="border-l-2 border-navy-800 pl-4 sm:pl-5">
+                        <h3 class="font-bold text-navy-900 text-base sm:text-lg mb-2">3/5 (Fri.)</h3>
+                        <ul class="space-y-1.5 text-sm sm:text-base text-slate-700">
+                            <li class="flex flex-col sm:flex-row sm:gap-4">
+                                <span class="font-mono text-xs sm:text-sm font-semibold text-navy-800 w-32 shrink-0">9:30 ~ 11:45</span>
+                                <span>Oral session (TBA)</span>
+                            </li>
+                            <li class="flex flex-col sm:flex-row sm:gap-4">
+                                <span class="font-mono text-xs sm:text-sm font-semibold text-navy-800 w-32 shrink-0">12:00 ~</span>
+                                <span>Free discussion</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Speakers -->
+            <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <h2 class="text-xl sm:text-2xl font-serif font-bold text-navy-900 pb-3 mb-5 border-b border-slate-200 flex items-center gap-2.5">
+                    <span class="w-1.5 h-6 bg-navy-800 rounded-full inline-block"></span>
+                    Speakers
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Japan Side Speakers -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80">
+                        <h3 class="font-bold text-navy-900 text-base mb-3 flex items-center justify-between">
+                            <span>【Japan side】</span>
+                            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">To be updated</span>
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600">
+                            <li class="p-2.5 bg-white rounded-lg border border-dashed border-slate-300 flex items-center gap-2.5">
+                                <i class="fa-regular fa-user text-slate-400"></i>
+                                <span>Speaker list from Japanese universities will be announced soon.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Taiwan Side Speakers -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80">
+                        <h3 class="font-bold text-navy-900 text-base mb-3 flex items-center justify-between">
+                            <span>【Taiwan side】</span>
+                            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">To be updated</span>
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600">
+                            <li class="p-2.5 bg-white rounded-lg border border-dashed border-slate-300 flex items-center gap-2.5">
+                                <i class="fa-regular fa-user text-slate-400"></i>
+                                <span>Speaker list from Taiwanese universities will be announced soon.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Venue & Access -->
+            <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <h2 class="text-xl sm:text-2xl font-serif font-bold text-navy-900 pb-3 mb-5 border-b border-slate-200 flex items-center gap-2.5">
+                    <span class="w-1.5 h-6 bg-navy-800 rounded-full inline-block"></span>
+                    Venue &amp; Access
+                </h2>
+
+                <div class="space-y-6 text-sm sm:text-base text-slate-700">
+                    <!-- Venue Details -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80">
+                        <h3 class="font-bold text-navy-900 text-base sm:text-lg mb-1">
+                            National Yang Ming Chiao Tung University (Guangfu Campus)
+                        </h3>
+                        <p class="text-slate-600 text-sm mb-3">
+                            1001 University Road (Ta Hsueh Road), East District, Hsinchu City 300093, Taiwan
+                        </p>
+                        <ul class="space-y-1.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-chalkboard-user text-navy-800 mt-1"></i>
+                                <span><strong>Main Conference Room (3/3, 3/4):</strong> <span class="text-slate-500 italic">[Room TBD, e.g., Science Building 1 (科學一館)]</span></span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-mug-hot text-navy-800 mt-1"></i>
+                                <span><strong>Break &amp; Discussion Room (3/3, 3/4, 3/5):</strong> <span class="text-slate-500 italic">[Room TBD]</span></span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Access Directions -->
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-base sm:text-lg mb-3">Access</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-navy-800 mb-1">~ From Taiwan Taoyuan International Airport (TPE) ~</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed pl-3 border-l-2 border-slate-300">
+                                    Take the Taoyuan Airport MRT to <strong>THSR Taoyuan Station</strong> (approx. 20 mins), transfer to the Taiwan High Speed Rail (THSR) southbound to <strong>THSR Hsinchu Station</strong> (approx. 11 mins), and then take a taxi or shuttle bus to NYCU Guangfu Campus.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-navy-800 mb-1">~ From THSR Hsinchu Station (高鐵新竹站) ~</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed pl-3 border-l-2 border-slate-300">
+                                    Approx. 15–20 minutes by taxi directly to NYCU Guangfu Campus, or take the NYCU campus shuttle / local bus (e.g., Bus 182) to the campus gate.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-navy-800 mb-1">~ From Hsinchu Railway Station (台鐵新竹站) ~</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed pl-3 border-l-2 border-slate-300">
+                                    Take Hsinchu City Bus <strong>No. 2</strong> or <strong>Blue Line 1 (藍1區)</strong> to NYCU Guangfu Campus (approx. 20–25 minutes), or take a taxi (approx. 15 minutes).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Organizers & Support -->
+            <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <h2 class="text-xl sm:text-2xl font-serif font-bold text-navy-900 pb-3 mb-5 border-b border-slate-200 flex items-center gap-2.5">
+                    <span class="w-1.5 h-6 bg-navy-800 rounded-full inline-block"></span>
+                    Organizers &amp; Support
+                </h2>
+
+                <div class="space-y-6">
+                    <!-- Organizers Grid -->
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-lg mb-4">Organizers</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Left Column: Japan Side -->
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80">
+                                <h4 class="font-bold text-navy-900 text-sm sm:text-base mb-3 pb-2 border-b border-slate-200">
+                                    【Japan side】
+                                </h4>
+                                <ul class="space-y-2 text-sm text-slate-700">
+                                    <li><strong>Kohei Higashi</strong> <span class="text-slate-500 block sm:inline">(Musashino University)</span></li>
+                                    <li><strong>Kota Ikeda</strong> <span class="text-slate-500 block sm:inline">(Meiji University)</span></li>
+                                    <li><strong>Tohru Kan</strong> <span class="text-slate-500 block sm:inline">(Osaka Metropolitan University)</span></li>
+                                    <li><strong>Tatsuki Kawakami</strong> <span class="text-slate-500 block sm:inline">(Ryukoku University)</span></li>
+                                    <li><strong>Harunori Monobe</strong> <span class="text-slate-500 block sm:inline">(Osaka Metropolitan University)</span></li>
+                                    <li><strong>Tatsuki Mori</strong> <span class="text-slate-500 block sm:inline">(Musashino University)</span></li>
+                                    <li><strong>Hirokazu Ninomiya</strong> <span class="text-slate-500 block sm:inline">(Meiji University)</span></li>
+                                    <li><strong>Futoshi Takahashi</strong> <span class="text-slate-500 block sm:inline">(Osaka Metropolitan University)</span></li>
+                                    <li><strong>Yuichi Togashi</strong> <span class="text-slate-500 block sm:inline">(Ritsumeikan University)</span></li>
+                                    <li><strong>Yoshikazu Yamagishi</strong> <span class="text-slate-500 block sm:inline">(Ryukoku University)</span></li>
+                                </ul>
+                            </div>
+
+                            <!-- Right Column: Taiwan Side & Local Organizers -->
+                            <div class="space-y-6">
+                                <!-- Taiwan Side -->
+                                <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80">
+                                    <h4 class="font-bold text-navy-900 text-sm sm:text-base mb-3 pb-2 border-b border-slate-200">
+                                        【Taiwan side】
+                                    </h4>
+                                    <ul class="space-y-2 text-sm text-slate-700">
+                                        <li><strong>Chueh-Hsin Chang</strong> <span class="text-slate-500 block sm:inline">(National Chung Cheng University)</span></li>
+                                        <li><strong>Chiun-Chuan Chen</strong> <span class="text-slate-500 block sm:inline">(National Taiwan University)</span></li>
+                                        <li><strong>Jann-Long Chern</strong> <span class="text-slate-500 block sm:inline">(National Taiwan Normal University)</span></li>
+                                        <li><strong>Yung-Fu Fang</strong> <span class="text-slate-500 block sm:inline">(National Cheng Kung University)</span></li>
+                                        <li><strong>Chih-Chiang Huang</strong> <span class="text-slate-500 block sm:inline">(National Chung Cheng University)</span></li>
+                                        <li><strong>Hung-Wen Kuo</strong> <span class="text-slate-500 block sm:inline">(National Cheng Kung University)</span></li>
+                                        <li><strong>Mei-Heng Yueh</strong> <span class="text-slate-500 block sm:inline">(National Taiwan Normal University)</span></li>
+                                    </ul>
+                                </div>
+
+                                <!-- Local Organizers -->
+                                <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80">
+                                    <h4 class="font-bold text-navy-900 text-sm sm:text-base mb-3 pb-2 border-b border-slate-200">
+                                        【Local Organizers】
+                                    </h4>
+                                    <ul class="space-y-2 text-sm text-slate-700">
+                                        <li><strong>Yuki Chino</strong> <span class="text-slate-500 block sm:inline">(National Yang Ming Chiao Tung University)</span></li>
+                                        <li><strong>Yen-Chang Huang</strong> <span class="text-slate-500 block sm:inline">(National Yang Ming Chiao Tung University)</span></li>
+                                        <li><strong>Chin-Hung Lin</strong> <span class="text-slate-500 block sm:inline">(National Yang Ming Chiao Tung University)</span></li>
+                                        <li><strong>Te-Sheng Lin</strong> <span class="text-slate-500 block sm:inline">(National Yang Ming Chiao Tung University)</span></li>
+                                        <li><strong>Chang-Hong Wu</strong> <span class="text-slate-500 block sm:inline">(National Yang Ming Chiao Tung University)</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Support -->
+                    <div class="pt-2">
+                        <h3 class="font-bold text-navy-900 text-lg mb-3">Support</h3>
+                        <ul class="list-disc list-inside space-y-1.5 text-sm sm:text-base text-slate-700 bg-slate-50 rounded-xl p-5 border border-slate-200/80">
+                            <li>Meiji University &amp; Meiji Institute for Advanced Study of Mathematical Sciences</li>
+                            <li>National Taiwan University</li>
+                            <li>National Taiwan Normal University</li>
+                            <li>National Yang Ming Chiao Tung University</li>
+                            <li>National Cheng Kung University</li>
+                            <li>National Science and Technology Council</li>
+                            <li>National Center for Theoretical Sciences</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: SCHEDULE                                           -->
+        <!-- ========================================================= -->
+        <div id="tab-schedule" class="tab-content hidden space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-6 border-b border-slate-200">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-serif font-bold text-navy-900 flex items-center gap-2.5">
+                            <span class="w-1.5 h-6 bg-navy-800 rounded-full inline-block"></span>
+                            Program Schedule
+                        </h2>
+                        <p class="text-sm text-slate-500 mt-1">March 3 (Wed.) – March 5 (Fri.), 2027 · NYCU Guangfu Campus</p>
+                    </div>
+
+                    <!-- Placeholder Download Button for Program & Abstract Book -->
+                    <button onclick="showToast('Program & Abstract Book PDF will be uploaded closer to the workshop date.')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium shadow-sm transition">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>Program &amp; Abstract Book (PDF)</span>
+                    </button>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Day 1 Table -->
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-3 flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-navy-900 text-white text-xs font-semibold">Day 1</span>
+                            <span>March 3 (Wed.), 2027</span>
+                        </h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-navy-900 border-b border-slate-200">
+                                        <th class="py-3 px-4 font-semibold w-36">Time</th>
+                                        <th class="py-3 px-4 font-semibold w-64">Session / Speaker</th>
+                                        <th class="py-3 px-4 font-semibold">Talk Title / Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr class="bg-slate-50/60">
+                                        <td class="py-3 px-4 font-mono text-xs sm:text-sm font-medium text-navy-800">09:00 – 09:20</td>
+                                        <td class="py-3 px-4 font-medium text-slate-800">Registration</td>
+                                        <td class="py-3 px-4 text-slate-500">Lobby outside Main Conference Room</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/60">
+                                        <td class="py-3 px-4 font-mono text-xs sm:text-sm font-medium text-navy-800">09:20 – 09:30</td>
+                                        <td class="py-3 px-4 font-medium text-slate-800">Opening Remarks</td>
+                                        <td class="py-3 px-4 text-slate-500">Organizing Committee</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-mono text-xs sm:text-sm font-medium text-navy-800">09:30 – 11:45</td>
+                                        <td class="py-3 px-4 font-medium text-navy-900">Oral session (TBA)</td>
+                                        <td class="py-3 px-4 text-slate-500 italic">[Speakers &amp; Titles TBD]</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/60">
+                                        <td class="py-3 px-4 font-mono text-xs sm:text-sm font-medium text-navy-800">11:45 – 13:00</td>
+                                        <td class="py-3 px-4 font-medium text-slate-700">Lunch Break</td>
+                                        <td class="py-3 px-4 text-slate-500">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-mono text-xs sm:text-sm font-medium text-navy-800">13:00 – 17:45</td>
+                                        <td class="py-3 px-4 font-medium text-navy-900">Oral session (TBA)</td>
+                                        <td class="py-3 px-4 text-slate-500 italic">[Speakers &amp; Titles TBD]</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Day 2 Table -->
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-3 flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-navy-900 text-white text-xs font-semibold">Day 2</span>
+                            <span>March 4 (Thu.), 2027</span>
+                        </h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-navy-900 border-b border-slate-200">
+                                        <th class="py-3 px-4 font-semibold w-36">Time</th>
+                                        <th class="py-3 px-4 font-semibold w-64">Session / Speaker</th>
+                                        <th class="py-3 px-4 font-semibold">Talk Title / Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr>
+                                        <td class="py-3 px-4 font-mono text-xs sm:text-sm font-medium text-navy-800">09:30 – 11:45</td>
+                                        <td class="py-3 px-4 font-medium text-navy-900">Oral session (TBA)</td>
+                                        <td class="py-3 px-4 text-slate-500 italic">[Speakers &amp; Titles TBD]</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/60">
+                                        <td class="py-3 px-4 font-mono text-xs sm:text-sm font-medium text-navy-800">11:45 – 13:00</td>
+                                        <td class="py-3 px-4 font-medium text-slate-700">Lunch Break</td>
+                                        <td class="py-3 px-4 text-slate-500">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-mono text-xs sm:text-sm font-medium text-navy-800">13:00 – 16:20</td>
+                                        <td class="py-3 px-4 font-medium text-navy-900">Oral session (TBA)</td>
+                                        <td class="py-3 px-4 text-slate-500 italic">[Speakers &amp; Titles TBD]</td>
+                                    </tr>
+                                    <tr class="bg-sky-50/70">
+                                        <td class="py-3 px-4 font-mono text-xs sm:text-sm font-medium text-navy-800">18:00 – 20:00</td>
+                                        <td class="py-3 px-4 font-semibold text-navy-900">Award Ceremony &amp; Banquet</td>
+                                        <td class="py-3 px-4 text-slate-700">
+                                            See the <button onclick="switchTab('banquet')" class="text-sky-700 underline font-medium hover:text-navy-900">Banquet page</button> for venue &amp; shuttle details.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Day 3 Table -->
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-3 flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-navy-900 text-white text-xs font-semibold">Day 3</span>
+                            <span>March 5 (Fri.), 2027</span>
+                        </h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-navy-900 border-b border-slate-200">
+                                        <th class="py-3 px-4 font-semibold w-36">Time</th>
+                                        <th class="py-3 px-4 font-semibold w-64">Session</th>
+                                        <th class="py-3 px-4 font-semibold">Location / Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr>
+                                        <td class="py-3 px-4 font-mono text-xs sm:text-sm font-medium text-navy-800">09:30 – 11:45</td>
+                                        <td class="py-3 px-4 font-medium text-navy-900">Oral session (TBA)</td>
+                                        <td class="py-3 px-4 text-slate-500 italic">[Speakers &amp; Titles TBD]</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/60">
+                                        <td class="py-3 px-4 font-mono text-xs sm:text-sm font-medium text-navy-800">12:00 –</td>
+                                        <td class="py-3 px-4 font-medium text-navy-900">Free discussion</td>
+                                        <td class="py-3 px-4 text-slate-600">Break &amp; Discussion Room <span class="text-slate-400 italic">[Room TBD]</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: BANQUET                                            -->
+        <!-- ========================================================= -->
+        <div id="tab-banquet" class="tab-content hidden space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <h2 class="text-xl sm:text-2xl font-serif font-bold text-navy-900 pb-3 mb-6 border-b border-slate-200 flex items-center gap-2.5">
+                    <span class="w-1.5 h-6 bg-navy-800 rounded-full inline-block"></span>
+                    Award Ceremony &amp; Banquet
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                    <!-- Banquet Info List -->
+                    <div class="space-y-5 text-sm sm:text-base text-slate-700">
+                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80 space-y-4">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-regular fa-clock text-navy-800 mt-1 w-5 text-center"></i>
+                                <div>
+                                    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Date &amp; Time</span>
+                                    <span class="font-semibold text-navy-900">March 4 (Thu.), 2027, 18:00 – 20:00</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-utensils text-navy-800 mt-1 w-5 text-center"></i>
+                                <div>
+                                    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Venue</span>
+                                    <span class="font-medium text-slate-600 italic">[Restaurant / Banquet Hall Name – TBD]</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-map-pin text-navy-800 mt-1 w-5 text-center"></i>
+                                <div>
+                                    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Address</span>
+                                    <span class="text-slate-600 italic">[Venue Address, Hsinchu City – TBD]</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-bus text-navy-800 mt-1 w-5 text-center"></i>
+                                <div>
+                                    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Gathering &amp; Transportation</span>
+                                    <span class="text-slate-600 text-sm leading-relaxed">
+                                        Participants will gather at the main entrance of the conference building at <strong>17:30</strong> to take the arranged shuttle / taxis together. <span class="italic text-slate-400">[Exact meeting point TBD]</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Embedded Map Placeholder -->
+                    <div class="bg-slate-100 rounded-xl border border-slate-200 overflow-hidden flex flex-col">
+                        <div class="p-3 bg-white border-b border-slate-200 flex items-center justify-between text-xs text-slate-600">
+                            <span class="font-semibold text-navy-900"><i class="fa-solid fa-map-location-dot mr-1.5 text-navy-800"></i>Area Reference: NYCU Guangfu Campus, Hsinchu</span>
+                            <a href="https://maps.google.com/?q=National+Yang+Ming+Chiao+Tung+University+Guangfu+Campus" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline font-medium">
+                                Open in Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                        <div class="relative w-full h-64 bg-slate-200">
+                            <iframe 
+                                title="NYCU Guangfu Campus Map"
+                                class="w-full h-full border-0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://www.openstreetmap.org/export/embed.html?bbox=120.9915%2C24.7820%2C121.0035%2C24.7915&amp;layer=mapnik&amp;marker=24.7868%2C120.9975">
+                            </iframe>
+                        </div>
+                        <div class="p-3 bg-slate-50 text-xs text-slate-500 text-center">
+                            Map will be updated to the exact banquet restaurant pin once confirmed.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
+            <div>
+                The 17th Japan-Taiwan Joint Workshop for Young Scholars in Applied Mathematics
+            </div>
+            <div>
+                National Yang Ming Chiao Tung University (NYCU)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        /**
+         * Switch between Home, Schedule, and Banquet tabs
+         * @param {string} tabName - 'home' | 'schedule' | 'banquet'
+         */
+        function switchTab(tabName) {
+            // Hide all tab content panels
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(panel => panel.classList.add('hidden'));
+
+            // Show selected panel
+            const targetPanel = document.getElementById('tab-' + tabName);
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+            }
+
+            // Reset navigation button styles
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white');
+                btn.classList.add('text-slate-600', 'hover:text-navy-900', 'hover:bg-slate-100');
+            });
+
+            // Highlight active navigation button
+            const activeBtn = document.getElementById('nav-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:text-navy-900', 'hover:bg-slate-100');
+                activeBtn.classList.add('bg-navy-900', 'text-white');
+            }
+
+            // Close organizer menu if open & scroll smoothly to top
+            document.getElementById('tools-menu').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Toggle organizer export tools dropdown
+         */
+        function toggleToolsMenu() {
+            const menu = document.getElementById('tools-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('tools-menu');
+            const isClickInside = event.target.closest('.relative');
+            if (!isClickInside && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        /**
+         * Display a non-blocking toast message
+         */
+        function showToast(message) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toastBox.classList.remove('hidden');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toastBox.classList.add('hidden');
+            }, 3500);
+        }
+
+        /**
+         * Download the current standalone HTML file for hosting (e.g., NYCU server or GitHub Pages)
+         */
+        function downloadStandaloneHTML() {
+            document.getElementById('tools-menu').classList.add('hidden');
+            try {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = '17th-japan-taiwan-joint-workshop.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Downloaded 17th-japan-taiwan-joint-workshop.html');
+            } catch (err) {
+                showToast('Unable to download file automatically.');
+            }
+        }
+
+        /**
+         * Copy the visible page text so it can be pasted directly into Google Sites
+         */
+        function copyPageTextForGoogleSites() {
+            document.getElementById('tools-menu').classList.add('hidden');
+            const mainContent = document.querySelector('main').innerText;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = mainContent;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Current page text copied! Ready to paste into Google Sites.');
+            } catch (err) {
+                showToast('Copy failed. Please select and copy the text manually.');
+            }
+            document.body.removeChild(tempTextarea);
+        }
+    </script>
+</body>
+</html>
