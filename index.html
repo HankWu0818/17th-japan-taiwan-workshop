@@ -97,29 +97,7 @@
                         </button>
                     </nav>
 
-                    <!-- Discreet Organizer Tools Dropdown -->
-                    <div class="relative ml-2 pl-2 border-l border-slate-200 no-print">
-                        <button onclick="toggleToolsMenu()" title="Organizer Tools" class="p-2 rounded-lg text-slate-500 hover:text-navy-900 hover:bg-slate-100 transition focus:outline-none">
-                            <i class="fa-solid fa-ellipsis-vertical text-sm"></i>
-                        </button>
-                        <div id="tools-menu" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 z-50">
-                            <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                                Organizer Export Tools
-                            </div>
-                            <button onclick="downloadStandaloneHTML()" class="w-full text-left px-3.5 py-2 text-xs sm:text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5">
-                                <i class="fa-solid fa-file-code text-navy-800 w-4"></i>
-                                <span>Download HTML File</span>
-                            </button>
-                            <button onclick="copyPageTextForGoogleSites()" class="w-full text-left px-3.5 py-2 text-xs sm:text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5">
-                                <i class="fa-regular fa-copy text-navy-800 w-4"></i>
-                                <span>Copy Text for Google Sites</span>
-                            </button>
-                            <button onclick="window.print()" class="w-full text-left px-3.5 py-2 text-xs sm:text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5">
-                                <i class="fa-solid fa-print text-navy-800 w-4"></i>
-                                <span>Print / Save as PDF</span>
-                            </button>
-                        </div>
-                    </div>
+
                 </div>
             </div>
         </div>
@@ -708,27 +686,9 @@
                 activeBtn.classList.add('bg-navy-900', 'text-white');
             }
 
-            // Close organizer menu if open & scroll smoothly to top
-            document.getElementById('tools-menu').classList.add('hidden');
+            // Scroll smoothly to top
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
-        /**
-         * Toggle organizer export tools dropdown
-         */
-        function toggleToolsMenu() {
-            const menu = document.getElementById('tools-menu');
-            menu.classList.toggle('hidden');
-        }
-
-        // Close dropdown when clicking outside
-        document.addEventListener('click', function(event) {
-            const menu = document.getElementById('tools-menu');
-            const isClickInside = event.target.closest('.relative');
-            if (!isClickInside && !menu.classList.contains('hidden')) {
-                menu.classList.add('hidden');
-            }
-        });
 
         /**
          * Display a non-blocking toast message
@@ -745,46 +705,7 @@
             }, 3500);
         }
 
-        /**
-         * Download the current standalone HTML file for hosting (e.g., NYCU server or GitHub Pages)
-         */
-        function downloadStandaloneHTML() {
-            document.getElementById('tools-menu').classList.add('hidden');
-            try {
-                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = '17th-japan-taiwan-joint-workshop.html';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('Downloaded 17th-japan-taiwan-joint-workshop.html');
-            } catch (err) {
-                showToast('Unable to download file automatically.');
-            }
-        }
 
-        /**
-         * Copy the visible page text so it can be pasted directly into Google Sites
-         */
-        function copyPageTextForGoogleSites() {
-            document.getElementById('tools-menu').classList.add('hidden');
-            const mainContent = document.querySelector('main').innerText;
-            const tempTextarea = document.createElement('textarea');
-            tempTextarea.value = mainContent;
-            document.body.appendChild(tempTextarea);
-            tempTextarea.select();
-            try {
-                document.execCommand('copy');
-                showToast('Current page text copied! Ready to paste into Google Sites.');
-            } catch (err) {
-                showToast('Copy failed. Please select and copy the text manually.');
-            }
-            document.body.removeChild(tempTextarea);
-        }
     </script>
 </body>
 </html>
