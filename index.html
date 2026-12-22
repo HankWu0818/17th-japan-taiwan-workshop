@@ -266,17 +266,18 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Japan Side Speakers -->
-                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80">
-                        <h3 class="font-bold text-navy-900 text-base mb-3 flex items-center justify-between">
-                            <span>【Japan side】</span>
-                            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">To be updated</span>
-                        </h3>
-                        <ul class="space-y-2.5 text-sm text-slate-600">
-                            <li class="p-2.5 bg-white rounded-lg border border-dashed border-slate-300 flex items-center gap-2.5">
-                                <i class="fa-regular fa-user text-slate-400"></i>
-                                <span>Speaker list from Japanese universities will be announced soon.</span>
-                            </li>
-                        </ul>
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80 flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-navy-900 text-base">【Japan side】</h3>
+                            <a href="Speakers_Japan.pdf" target="_blank" rel="noopener noreferrer"
+                               class="text-xs font-medium text-sky-700 hover:underline inline-flex items-center gap-1">
+                                <span>Open PDF</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                        <div class="w-full h-96 rounded-lg overflow-hidden border border-slate-200 bg-white">
+                            <iframe src="Speakers_Japan.pdf" title="Speakers - Japan side" class="w-full h-full border-0"></iframe>
+                        </div>
                     </div>
 
                     <!-- Taiwan Side Speakers -->
